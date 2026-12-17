@@ -3,7 +3,7 @@
 Homebrew casks for [agent-hardware](https://github.com/gkurt/agent-hardware), on macOS and Linux.
 
 ```sh
-brew install --cask gkurt/tap/agent-hardware
+brew install gkurt/tap/agent-hardware
 agent-hardware status
 ```
 
