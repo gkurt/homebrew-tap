@@ -1,0 +1,44 @@
+# Install the cask from this commit on each OS and CPU it serves, and run the CLI it links.
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The Ubuntu runners have Homebrew installed, not on the PATH; the arm64 one has none.
+      - name: Homebrew
+        run: |
+          if ! command -v brew >/dev/null; then
+            if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+              NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+            fi
+            echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          fi
+      - name: Install the cask from this checkout
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: |
+          set -euo pipefail
+          brew --version
+          tap="$(brew --repository)/Library/Taps/gkurt/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          ln -sfn "$GITHUB_WORKSPACE" "$tap"
+          brew trust --cask gkurt/tap/agent-hardware || true
+          brew style gkurt/tap/agent-hardware
+          brew install --cask gkurt/tap/agent-hardware
+          agent-hardware --version
+          agent-hardware status | head -c 400; echo
