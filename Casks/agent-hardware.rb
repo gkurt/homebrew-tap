@@ -1,9 +1,9 @@
 # Written by agent-hardware's release workflow (scripts/homebrew-cask.ts): edits here are replaced.
 cask "agent-hardware" do
-  version "0.8.0"
+  version "0.8.1"
 
   on_macos do
-    sha256 "9cf2463f48077435cc2312779e954604cdc34122a93af8311ccf9988542f0686"
+    sha256 "561b19c3d06f9ab00ef28d0ccca33303638bbe200b95de4f13f3d5b6059239b3"
 
     url "https://github.com/gkurt/agent-hardware/releases/download/v#{version}/AgentHardware-v#{version}-universal-apple-darwin.zip"
 
@@ -14,12 +14,12 @@ cask "agent-hardware" do
   end
   on_linux do
     on_arm do
-      sha256 "eaf0bbdbde965f7ab0438e908b4f5cec63d74399328d7152c3812f07aa22d219"
+      sha256 "c5b2f3da030b6dce99941adc6e5432a27f03ce1b8c75aafe527823ff6aab1243"
 
       url "https://github.com/gkurt/agent-hardware/releases/download/v#{version}/agent-hardware-v#{version}-aarch64-unknown-linux-musl.tar.gz"
     end
     on_intel do
-      sha256 "e30f769c8d39c813eb370ceb9b303116f25bc8824955d495044cfd125b15d2f3"
+      sha256 "f07572e11a19694ef1faa99871c5c003e0a8d5264ab631dc6b2fcf8aa6ba616b"
 
       url "https://github.com/gkurt/agent-hardware/releases/download/v#{version}/agent-hardware-v#{version}-x86_64-unknown-linux-musl.tar.gz"
     end
